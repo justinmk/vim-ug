@@ -20,7 +20,8 @@ function M.ctrl_g()
   end
 
   -- Show current directory.
-  table.insert(msg, { ('dir: %s\n'):format(fn.fnamemodify(fn.getcwd(), ':~')) })
+  local dirscope, dir = vim.trim(vim.fn.execute('verbose pwd')):match('([^ ]+) ([^ ]+)')
+  table.insert(msg, { ('dir: %s %s\n'):format(dirscope, fn.fnamemodify(dir, ':~')) })
   -- Show current session.
   table.insert(msg, { ('ses: %s\n'):format(#vim.v.this_session > 0 and fn.fnamemodify(vim.v.this_session, ':~') or '?') })
   -- Show process id.
