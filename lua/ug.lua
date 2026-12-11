@@ -3,10 +3,10 @@ local M = {}
 function M.ctrl_g()
   local msg = {}
   local fn = vim.fn
-  local isfile = 0 == fn.empty(fn.expand('%:p'))
   -- Show file info.
   local oldmsg = vim.trim(fn.execute('norm! 2'..vim.keycode('<c-g>')))
-  local mtime = isfile and fn.strftime('%Y-%m-%d %H:%M',fn.getftime(fn.expand('%:p'))) or ''
+  local ftime = fn.getftime(fn.expand('%:p')) -- -1 if not a file (term://, unwritten, …).
+  local mtime = ftime >= 0 and fn.strftime('%Y-%m-%d %H:%M', ftime) or ''
   table.insert(msg, { ('%s  %s\n'):format(oldmsg:sub(1), mtime) })
 
   -- Show git branch
